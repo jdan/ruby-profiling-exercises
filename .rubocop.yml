@@ -1,0 +1,47 @@
+require:
+  - rubocop-rspec
+
+AllCops:
+  TargetRubyVersion: 3.0
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+
+# Relaxed settings for a learning project
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: true
+  EnforcedStyle: always
+
+Metrics/BlockLength:
+  Exclude:
+    - "**/*_spec.rb"
+    - "spec/**/*"
+
+Metrics/MethodLength:
+  Max: 15
+
+RSpec/MultipleExpectations:
+  Max: 3
+
+RSpec/ExampleLength:
+  Max: 10
+
+# Allow short parameter names like 'n' for mathematical functions
+Naming/MethodParameterName:
+  AllowedNames:
+    - n
+    - i
+    - x
+    - y
+
+# Allow describing by string for exercise descriptions
+RSpec/DescribeClass:
+  Enabled: false
+
+# Disable buggy cop (rubocop-rspec issue on Ruby 4.0)
+Capybara/RSpec/PredicateMatcher:
+  Enabled: false
